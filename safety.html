@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Emergency Assistance App</title>
+
+<style>
+body{
+font-family: Arial;
+margin:0;
+background:#f4f4f4;
+text-align:center;
+}
+
+header{
+background:#d32f2f;
+color:white;
+padding:20px;
+}
+
+.container{
+padding:30px;
+}
+
+button{
+padding:15px 25px;
+margin:10px;
+font-size:18px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+.sos{
+background:red;
+color:white;
+}
+
+.location{
+background:#2196F3;
+color:white;
+}
+
+.call{
+background:#4CAF50;
+color:white;
+}
+
+form{
+background:white;
+padding:20px;
+margin-top:20px;
+border-radius:10px;
+}
+
+input, textarea{
+width:90%;
+padding:10px;
+margin:10px;
+border-radius:5px;
+border:1px solid #ccc;
+}
+
+.submit{
+background:#ff9800;
+color:white;
+}
+</style>
+
+<script>
+
+function sendSOS(){
+alert("🚨 SOS Alert Sent to Emergency Contacts!");
+}
+
+function getLocation(){
+if(navigator.geolocation){
+navigator.geolocation.getCurrentPosition(showPosition);
+}else{
+alert("Geolocation not supported");
+}
+}
+
+function showPosition(position){
+alert("Your Location: Latitude " + position.coords.latitude +
+" Longitude " + position.coords.longitude);
+}
+
+function callEmergency(){
+window.location.href="tel:999";
+}
+
+</script>
+
+</head>
+
+<body>
+
+<header>
+<h1>Emergency Assistance App</h1>
+<p>Safety Reporting for University Students</p>
+</header>
+
+<div class="container">
+
+<button class="sos" onclick="sendSOS()">🚨 SOS Emergency</button>
+
+<br>
+
+<button class="location" onclick="getLocation()">📍 Send Location</button>
+
+<br>
+
+<button class="call" onclick="callEmergency()">📞 Call Emergency</button>
+
+<form>
+<h2>Report Incident</h2>
+
+<input type="text" placeholder="Your Name" required>
+
+<input type="text" placeholder="Location" required>
+
+<textarea placeholder="Describe the incident..." required></textarea>
+
+<br>
+
+<button class="submit">Submit Report</button>
+
+</form>
+
+</div>
+
+</body>
+</html>
